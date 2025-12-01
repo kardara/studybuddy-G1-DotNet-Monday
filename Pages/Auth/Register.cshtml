@@ -1,0 +1,125 @@
+﻿@page
+@model STUDYBUDDY.Pages.Auth.RegisterModel
+@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Create Your StudyBuddy Account</h3>
+                    <small>AUCA-style student registration</small>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        <!-- PERSONAL INFO -->
+                        <h5 class="text-secondary mb-3">Personal Information</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label"></label>
+                                <input asp-for="FirstName" class="form-control" placeholder="John" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label"></label>
+                                <input asp-for="LastName" class="form-control" placeholder="Doe" />
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="Gender" class="form-label"></label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">Select gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Nationality" class="form-label"></label>
+                                <input asp-for="Nationality" class="form-control" placeholder="Rwandan" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="DateOfBirth" class="form-label"></label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                            </div>
+                        </div>
+
+                        <!-- CONTACT INFO -->
+                        <h5 class="text-secondary mb-3 mt-4">Contact Information</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label"></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="+25078xxxxxxx" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="student@example.com" />
+                            </div>
+                        </div>
+
+                        <!-- ACADEMIC INFO -->
+                        <h5 class="text-secondary mb-3 mt-4">Academic Information</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Program" class="form-label">Program of Study</label>
+                                <select asp-for="Program" class="form-select">
+                                    <option value="">Select program</option>
+                                    <option>BSc Software Engineering</option>
+                                    <option>BSc Information Technology</option>
+                                    <option>BSc Networking</option>
+                                    <option>BSc Business Information Systems</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="AcademicYear" class="form-label">Academic Year</label>
+                                <select asp-for="AcademicYear" class="form-select">
+                                    <option value="1">Year 1</option>
+                                    <option value="2">Year 2</option>
+                                    <option value="3">Year 3</option>
+                                    <option value="4">Year 4</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- SECURITY -->
+                        <h5 class="text-secondary mb-3 mt-4">Security</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Password" class="form-label"></label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Create password" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ConfirmPassword" class="form-label"></label>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm password" />
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" required id="termsCheck" />
+                            <label class="form-check-label" for="termsCheck">
+                                I agree to the StudyBuddy student policies.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            Create Account
+                        </button>
+
+                        @if (!string.IsNullOrEmpty(Model.Message))
+                        {
+                            <div class="alert alert-danger mt-3">
+                                @Model.Message
+                            </div>
+                        }
+                    </form>
+                </div>
+                <div class="card-footer text-center text-muted">
+                    Already have an account?
+                    <a asp-page="/Auth/Login">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
